@@ -4,7 +4,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/..');
 $dotenv->safeload();
 
-$origin = $_ENV['CORS_ORIGIN'] ?? 'http://loaclhost:5500';
+$origin = $_ENV['CORS_ORIGIN'] ?? 'http://localhost';
 header("Access-Control-Allow-Origin: ". $origin);
 header("Access-Control-Allow-Credential: true");
 header("Content-Type: application/json; charset=UTF-8");
