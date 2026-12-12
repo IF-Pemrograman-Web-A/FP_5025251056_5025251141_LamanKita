@@ -1,0 +1,6 @@
+{
+    "require": {
+        "vlucas/phpdotenv": "^5.8",
+        "firebase/php-jwt": "^7.3"
+    }
+}
