@@ -1,0 +1,17 @@
+RewriteEngine On
+
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Preview profil khusus admin
+RewriteRule ^api/profile/preview/?$ api/profile.php?preview=1 [L,QSA]
+
+# Resource dengan ID angka (/api/sections/1, /api/projects/2, dst)
+RewriteRule ^api/(sections|projects|media|messages)/([0-9]+)/?$ api/$1.php?id=$2 [L,QSA]
+
+# Resource utama tanpa ID
+RewriteRule ^api/(auth|profile|sections|projects|media|messages)/?$ api/$1.php [L,QSA]
