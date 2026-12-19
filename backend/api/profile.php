@@ -31,7 +31,7 @@ switch($method) {
             $sections = $pdo->query($sqlSection)->fetchAll();
 
             $sqlProject = ($is_preview && $admin)
-                ? "SELECT p.*, m.file_path AS thumbnail_url FROM projects p LEFT JOIN media m ON p.thumnail_media_id = m.id ORDER BY p.created_at DESC"
+                ? "SELECT p.*, m.file_path AS thumbnail_url FROM projects p LEFT JOIN media m ON p.thumbnail_media_id = m.id ORDER BY p.created_at DESC"
                 : "SELECT p.*, m.file_path AS thumbnail_url FROM projects p LEFT JOIN media m ON p.thumbnail_media_id = m.id WHERE p.status = 'published' ORDER BY p.created_at DESC";
             $projects = $pdo->query($sqlProject)->fetchAll();
 
