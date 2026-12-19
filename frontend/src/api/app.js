@@ -20,7 +20,7 @@ export function getMediaUrl(filePath) {
 }
 
 // Helper fetch utama untuk request JSON
-async function apiRequest(endpoint, method = 'GET', payload = null) {
+export async function apiRequest(endpoint, method = 'GET', payload = null) {
   const options = {
     method,
     // WAJIB agar cookie JWT admin ikut terkirim otomatis

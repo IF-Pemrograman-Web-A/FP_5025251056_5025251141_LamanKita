@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { getMediaUrl, uploadMedia } from '../api/api';
+import { getMediaUrl, uploadMedia } from '../api/app';
 
 // Editor teks sederhana buatan sendiri tanpa library berat.
 // Mendukung: teks tebal, daftar (bullet list), tautan (link), dan sisip gambar.
