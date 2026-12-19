@@ -1,38 +1,51 @@
 import React, { useEffect, useState } from 'react';
-import { apiRequest, getMediaUrl, uploadMedia } from '../api/api';
+import {
+  deleteByType,
+  getMediaUrl,
+  getMessages,
+  getProfile,
+  getProjects,
+  getSections,
+  saveProfile,
+  saveProject,
+  saveSection,
+  toggleMessageRead,
+  toggleProjectStatus,
+  toggleSectionStatus,
+  uploadMedia,
+} from '../api/app';
 import SimpleEditor from '../components/SimpleEditor';
 import ModalKonfirmasi from '../components/ModalKonfirmasi';
 
 const emptySection = { id: null, slug: '', title: '', content: '', sort_order: 1, status: 'draft' };
 const emptyProject = { id: null, title: '', description: '', thumbnail_media_id: '', thumbnail_url: '', project_url: '', status: 'draft' };
 
+// File ini fokus pada tampilan dashboard dan form admin.
+// Penyusunan payload dan pemanggilan API dilakukan di src/api/app.js.
 export default function AdminPage({ onNotify, onOpenPreview }) {
   const [tab, setTab] = useState('profil');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  // Data dari backend
   const [profileForm, setProfileForm] = useState({ name: '', moto: '', location: '', logo_media_id: null, logo_url: '' });
   const [sections, setSections] = useState([]);
   const [projects, setProjects] = useState([]);
   const [messages, setMessages] = useState([]);
 
-  // Form edit / tambah
   const [sectionForm, setSectionForm] = useState(emptySection);
   const [projectForm, setProjectForm] = useState(emptyProject);
 
-  // State modal konfirmasi hapus
-  const [confirmDelete, setConfirmDelete] = useState(null); // { type: 'section'|'project'|'message', id, label }
+  const [confirmDelete, setConfirmDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
   const muatSemuaData = async () => {
     try {
       setLoading(true);
       const [profRes, secRes, projRes, msgRes] = await Promise.all([
-        apiRequest('/profile/preview', 'GET'),
-        apiRequest('/sections', 'GET'),
-        apiRequest('/projects', 'GET'),
-        apiRequest('/messages', 'GET'),
+        getProfile(true),
+        getSections(),
+        getProjects(),
+        getMessages(),
       ]);
 
       const p = profRes.data?.profile || {};
@@ -57,7 +70,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
     muatSemuaData();
   }, []);
 
-  // --- PROFIL ---
+  // --- SUBMIT FORM PROFIL ---
   const handleUploadFotoProfil = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -78,16 +91,11 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
     }
   };
 
-  const simpanProfil = async (e) => {
+  const handleSimpanProfil = async (e) => {
     e.preventDefault();
     try {
       setSaving(true);
-      await apiRequest('/profile', 'PUT', {
-        name: profileForm.name,
-        moto: profileForm.moto,
-        location: profileForm.location,
-        logo_media_id: profileForm.logo_media_id || null,
-      });
+      await saveProfile(profileForm);
       onNotify?.('Profil berhasil diperbarui.', 'success');
     } catch (err) {
       onNotify?.(err.message, 'error');
@@ -96,25 +104,13 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
     }
   };
 
-  // --- SECTIONS ---
-  const simpanSection = async (e) => {
+  // --- SUBMIT FORM SECTION ---
+  const handleSimpanSection = async (e) => {
     e.preventDefault();
     try {
       setSaving(true);
-      const payload = {
-        slug: sectionForm.slug.trim().toLowerCase().replace(/\s+/g, '-'),
-        title: sectionForm.title,
-        content: sectionForm.content,
-        sort_order: Number(sectionForm.sort_order) || 0,
-        status: sectionForm.status,
-      };
-      if (sectionForm.id) {
-        await apiRequest(`/sections/${sectionForm.id}`, 'PUT', payload);
-        onNotify?.('Section berhasil diperbarui.', 'success');
-      } else {
-        await apiRequest('/sections', 'POST', payload);
-        onNotify?.('Section baru berhasil ditambahkan.', 'success');
-      }
+      await saveSection(sectionForm);
+      onNotify?.(sectionForm.id ? 'Section berhasil diperbarui.' : 'Section baru berhasil ditambahkan.', 'success');
       setSectionForm(emptySection);
       await muatSemuaData();
     } catch (err) {
@@ -124,18 +120,17 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
     }
   };
 
-  const toggleStatusSection = async (section) => {
-    const nextStatus = section.status === 'published' ? 'draft' : 'published';
+  const handleToggleSection = async (section) => {
     try {
-      await apiRequest(`/sections/${section.id}`, 'PATCH', { status: nextStatus });
-      onNotify?.(`Status section diubah ke ${nextStatus}.`, 'success');
+      await toggleSectionStatus(section);
+      onNotify?.('Status section berhasil diubah.', 'success');
       await muatSemuaData();
     } catch (err) {
       onNotify?.(err.message, 'error');
     }
   };
 
-  // --- PROJECTS ---
+  // --- SUBMIT FORM PROYEK ---
   const handleUploadThumbnail = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -156,24 +151,12 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
     }
   };
 
-  const simpanProject = async (e) => {
+  const handleSimpanProject = async (e) => {
     e.preventDefault();
     try {
       setSaving(true);
-      const payload = {
-        title: projectForm.title,
-        description: projectForm.description,
-        thumbnail_media_id: projectForm.thumbnail_media_id ? Number(projectForm.thumbnail_media_id) : null,
-        project_url: projectForm.project_url,
-        status: projectForm.status,
-      };
-      if (projectForm.id) {
-        await apiRequest(`/projects/${projectForm.id}`, 'PUT', payload);
-        onNotify?.('Proyek berhasil diperbarui.', 'success');
-      } else {
-        await apiRequest('/projects', 'POST', payload);
-        onNotify?.('Proyek baru berhasil ditambahkan.', 'success');
-      }
+      await saveProject(projectForm);
+      onNotify?.(projectForm.id ? 'Proyek berhasil diperbarui.' : 'Proyek baru berhasil ditambahkan.', 'success');
       setProjectForm(emptyProject);
       await muatSemuaData();
     } catch (err) {
@@ -183,40 +166,33 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
     }
   };
 
-  const toggleStatusProject = async (project) => {
-    const nextStatus = project.status === 'published' ? 'draft' : 'published';
+  const handleToggleProject = async (project) => {
     try {
-      await apiRequest(`/projects/${project.id}`, 'PATCH', { status: nextStatus });
-      onNotify?.(`Status proyek diubah ke ${nextStatus}.`, 'success');
+      await toggleProjectStatus(project);
+      onNotify?.('Status proyek berhasil diubah.', 'success');
       await muatSemuaData();
     } catch (err) {
       onNotify?.(err.message, 'error');
     }
   };
 
-  // --- MESSAGES ---
-  const toggleBacaPesan = async (msg) => {
-    const nextRead = Number(msg.is_read) === 1 ? 0 : 1;
+  // --- PESAN ---
+  const handleToggleBaca = async (msg) => {
     try {
-      await apiRequest(`/messages/${msg.id}`, 'PATCH', { is_read: nextRead });
-      onNotify?.(nextRead === 1 ? 'Ditandai sudah dibaca.' : 'Ditandai belum dibaca.', 'success');
+      await toggleMessageRead(msg);
+      onNotify?.('Status baca pesan diperbarui.', 'success');
       await muatSemuaData();
     } catch (err) {
       onNotify?.(err.message, 'error');
     }
   };
 
-  // --- HAPUS DATA (LEWAT MODAL KONFIRMASI) ---
+  // --- HAPUS DATA ---
   const jalankanHapus = async () => {
     if (!confirmDelete) return;
     try {
       setDeleting(true);
-      const endpointMap = {
-        section: `/sections/${confirmDelete.id}`,
-        project: `/projects/${confirmDelete.id}`,
-        message: `/messages/${confirmDelete.id}`,
-      };
-      await apiRequest(endpointMap[confirmDelete.type], 'DELETE');
+      await deleteByType(confirmDelete.type, confirmDelete.id);
       onNotify?.('Data berhasil dihapus.', 'success');
       setConfirmDelete(null);
       await muatSemuaData();
@@ -280,7 +256,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
 
       {/* TAB 1: PROFIL */}
       {tab === 'profil' && (
-        <form onSubmit={simpanProfil} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <form onSubmit={handleSimpanProfil} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center gap-4">
             {profileForm.logo_url ? (
               <img
@@ -360,7 +336,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
       {/* TAB 2: SECTIONS */}
       {tab === 'sections' && (
         <div className="space-y-6">
-          <form onSubmit={simpanSection} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <form onSubmit={handleSimpanSection} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-bold text-slate-900">
               {sectionForm.id ? 'Edit Section' : 'Tambah Section Baru'}
             </h2>
@@ -480,7 +456,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => toggleStatusSection(section)}
+                    onClick={() => handleToggleSection(section)}
                     className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
                   >
                     {section.status === 'published' ? 'Jadikan Draft' : 'Publish'}
@@ -512,7 +488,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
       {/* TAB 3: PROJECTS */}
       {tab === 'projects' && (
         <div className="space-y-6">
-          <form onSubmit={simpanProject} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <form onSubmit={handleSimpanProject} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-bold text-slate-900">
               {projectForm.id ? 'Edit Proyek' : 'Tambah Proyek Baru'}
             </h2>
@@ -656,7 +632,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => toggleStatusProject(project)}
+                    onClick={() => handleToggleProject(project)}
                     className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
                   >
                     {project.status === 'published' ? 'Jadikan Draft' : 'Publish'}
@@ -720,7 +696,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                     <div className="flex gap-2">
                       <button
                         type="button"
-                        onClick={() => toggleBacaPesan(msg)}
+                        onClick={() => handleToggleBaca(msg)}
                         className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
                       >
                         {sudahDibaca ? 'Tandai Belum Dibaca' : 'Tandai Dibaca'}
