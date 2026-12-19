@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import DOMPurify from 'dompurify';
-import { apiRequest, getMediaUrl } from '../api/api';
+import { apiRequest, getMediaUrl } from '../api/app';
 
 // Halaman ini dipakai untuk tampilan Publik (/api/profile)
 // sekaligus mode Pratinjau Admin (/api/profile/preview)

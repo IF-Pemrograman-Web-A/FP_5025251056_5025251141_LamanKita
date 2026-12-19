@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { apiRequest } from '../api/api';
+import { apiRequest } from '../api/app';
 
 // Hanya ada Login Pemilik (tidak ada halaman register karena website milik berdua)
 export default function LoginPage({ onLoginSuccess, onNotify }) {
