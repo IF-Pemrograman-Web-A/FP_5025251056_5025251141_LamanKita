@@ -1,0 +1,104 @@
+import React, { useEffect, useState } from 'react';
+import { apiRequest } from './api/api';
+import Navbar from './components/Navbar';
+import Toast from './components/Toast';
+import HomePage from './pages/HomePage';
+import LoginPage from './pages/LoginPage';
+import AdminPage from './pages/AdminPage';
+
+export default function App() {
+  // Pilihan halaman sederhana: 'home' | 'login' | 'admin' | 'preview'
+  const [page, setPage] = useState('home');
+  const [admin, setAdmin] = useState(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [toast, setToast] = useState(null);
+
+  const showToast = (message, type = 'success') => {
+    setToast({ message, type });
+  };
+
+  // Cek apakah admin sudah login saat aplikasi pertama kali dibuka
+  useEffect(() => {
+    const cekLogin = async () => {
+      try {
+        const res = await apiRequest('/auth', 'GET');
+        if (res.data?.logged_in) {
+          setAdmin(res.data.admin);
+        } else {
+          setAdmin(null);
+        }
+      } catch {
+        setAdmin(null);
+      } finally {
+        setCheckingAuth(false);
+      }
+    };
+
+    cekLogin();
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await apiRequest('/auth', 'DELETE');
+      setAdmin(null);
+      setPage('home');
+      showToast('Berhasil logout.', 'success');
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  };
+
+  if (checkingAuth) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-600">
+        Memuat aplikasi...
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-800">
+      <Navbar
+        page={page}
+        setPage={setPage}
+        isLoggedIn={Boolean(admin)}
+        onLogout={handleLogout}
+      />
+
+      <div className="flex-1">
+        {page === 'home' && <HomePage preview={false} onNotify={showToast} />}
+
+        {page === 'login' && (
+          <LoginPage
+            onNotify={showToast}
+            onLoginSuccess={(adminData) => {
+              setAdmin(adminData);
+              setPage('admin');
+            }}
+          />
+        )}
+
+        {page === 'admin' && admin && (
+          <AdminPage
+            onNotify={showToast}
+            onOpenPreview={() => setPage('preview')}
+          />
+        )}
+
+        {page === 'preview' && admin && (
+          <HomePage
+            preview={true}
+            onNotify={showToast}
+            onBackToAdmin={() => setPage('admin')}
+          />
+        )}
+      </div>
+
+      <footer className="mt-12 border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+        LamanKita — Proyek Akhir Pemrograman Web ITS
+      </footer>
+
+      <Toast toast={toast} onClose={() => setToast(null)} />
+    </div>
+  );
+}
