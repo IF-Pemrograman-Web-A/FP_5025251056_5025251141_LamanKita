@@ -6,7 +6,7 @@ $dotenv->safeload();
 
 $origin = $_ENV['CORS_ORIGIN'] ?? 'http://localhost';
 header("Access-Control-Allow-Origin: ". $origin);
-header("Access-Control-Allow-Credential: true");
+header("Access-Control-Allow-Credentials: true");
 header("Content-Type: application/json; charset=UTF-8");
 header("Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
@@ -39,5 +39,6 @@ try {
         "code" => 500,
         "message" => "Koneksi database gagal: ". $e->getMessage()
     ]);
+    exit();
 }
 ?>
