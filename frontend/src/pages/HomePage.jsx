@@ -132,10 +132,10 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
             <article
               key={section.id}
               id={section.slug}
-              className="rounded-2xl border border-slate dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm"
+              className="rounded-2xl border border-slate dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm overflow-hidden"
             >
               <div className="mb-3 flex items-center gap-2">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">{section.title}</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 break-words">{section.title}</h2>
                 {section.status === 'draft' && (
                   <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900 dark:text-amber-200">
                     Draft
@@ -144,7 +144,7 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
               </div>
               {/* Membersihkan HTML dengan DOMPurify agar aman dari XSS */}
               <div
-                className="isi-editor text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base"
+                className="isi-editor text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base break-words"
                 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(section.content || '') }}
               />
             </article>
