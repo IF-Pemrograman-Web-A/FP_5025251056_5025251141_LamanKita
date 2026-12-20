@@ -31,6 +31,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
   const [sections, setSections] = useState([]);
   const [projects, setProjects] = useState([]);
   const [messages, setMessages] = useState([]);
+  const [expanded, setExpanded] = useState(false);
 
   const [sectionForm, setSectionForm] = useState(emptySection);
   const [projectForm, setProjectForm] = useState(emptyProject);
@@ -671,10 +672,11 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
           ) : (
             messages.map((msg) => {
               const sudahDibaca = Number(msg.is_read) === 1;
+              const isLong = msg.message_body.length > 100;
               return (
                 <article
                   key={msg.id}
-                  className={`rounded-xl border p-5 shadow-sm ${
+                  className={`rounded-xl border p-5 shadow-sm overflow-hidden ${
                     sudahDibaca ? 'border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700' : 'border-blue-300 bg-blue-50/50 dark:border-blue-700 dark:bg-blue-950/50'
                   }`}
                 >
@@ -710,7 +712,21 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                       </button>
                     </div>
                   </div>
-                  <p className="mt-3 whitespace-pre-line text-sm text-slate-700 dark:text-slate-300">{msg.message_body}</p>
+                  <p className={`mt-3 whitespace-pre-line text-sm text-slate-700 dark:text-slate-300 break-words whitespace-pre-line ${expanded ? '' : 'line-clamp-2'}`}>{msg.message_body}</p>
+                  {isLong && (
+                    <button
+                      type="button"
+                      onClick={() => setExpanded(!expanded)}
+                      className="mt-2 text-xs font-medium text-blue-400 hover:text-blue-300 hover:underline"
+                    >
+                      {expanded ? 'Sembunyikan' : 'Lihat Semua'}
+                    </button>
+                  )}
+                  <a href={`mailto:${msg.sender_email}?subject=${encodeURIComponent(`Balasan: ${msg.subject}`)}`}
+                     className="mt-2 text-xs font-medium text-blue-400 hover:text-blue-300 hover:underline ml-2"
+                  >
+                    Balas Email
+                  </a>
                 </article>
               );
             })
