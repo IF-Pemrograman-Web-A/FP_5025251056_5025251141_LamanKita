@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { getMediaUrl, uploadMedia } from '../api/app';
 
-// Editor teks sederhana buatan sendiri tanpa library berat.
-// Mendukung: teks tebal, daftar (bullet list), tautan (link), dan sisip gambar.
 export default function SimpleEditor({ value, onChange, onNotify }) {
   const editorRef = useRef(null);
   const fileInputRef = useRef(null);
@@ -46,13 +44,13 @@ export default function SimpleEditor({ value, onChange, onNotify }) {
   };
 
   return (
-    <div className="rounded-lg border border-slate-300 bg-white">
+    <div className="rounded-lg border border-slate-300 bg-white dark:bg-slate-700 dark:border-slate-700">
       {/* Toolbar tombol format */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 p-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 p-2 dark:bg-slate-800 dark:border-slate-800">
         <button
           type="button"
           onClick={() => jalankanPerintah('bold')}
-          className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold hover:bg-slate-100"
+          className="rounded border border-slate-300 bg-white dark:bg-slate-700 px-2.5 py-1 text-xs font-bold hover:bg-slate-100"
           title="Teks tebal"
         >
           B (Tebal)
@@ -60,7 +58,7 @@ export default function SimpleEditor({ value, onChange, onNotify }) {
         <button
           type="button"
           onClick={() => jalankanPerintah('insertUnorderedList')}
-          className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium hover:bg-slate-100"
+          className="rounded border border-slate-300 bg-white dark:bg-slate-700 px-2.5 py-1 text-xs font-medium hover:bg-slate-100"
           title="Daftar poin"
         >
           • Daftar
@@ -68,7 +66,7 @@ export default function SimpleEditor({ value, onChange, onNotify }) {
         <button
           type="button"
           onClick={tambahLink}
-          className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-slate-100"
+          className="rounded border border-slate-300 bg-white dark:bg-slate-700 px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-slate-100 dark:text-blue-300"
           title="Tambah tautan"
         >
           Tautan
@@ -77,7 +75,7 @@ export default function SimpleEditor({ value, onChange, onNotify }) {
           type="button"
           disabled={uploading}
           onClick={() => fileInputRef.current?.click()}
-          className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+          className="rounded border border-slate-300 bg-white dark:bg-slate-700 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50 dark:text-slate-300"
           title="Sisipkan gambar"
         >
           {uploading ? 'Mengunggah...' : 'Sisip Gambar'}
@@ -102,7 +100,7 @@ export default function SimpleEditor({ value, onChange, onNotify }) {
         role="textbox"
         aria-multiline="true"
         aria-label="Isi konten section"
-        className="isi-editor min-h-[160px] p-3 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-blue-500"
+        className="isi-editor min-h-[160px] p-3 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-200"
       />
     </div>
   );

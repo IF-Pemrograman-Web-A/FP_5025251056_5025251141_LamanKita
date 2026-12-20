@@ -52,7 +52,7 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-5xl px-4 py-12 text-center text-slate-600">
+      <main className="mx-auto max-w-5xl px-4 py-12 text-center text-slate-600 dark:text-slate-300">
         Memuat halaman profil...
       </main>
     );
@@ -84,7 +84,7 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
     <main className="mx-auto max-w-5xl space-y-12 px-4 py-8">
       {/* Banner khusus saat membuka mode pratinjau */}
       {preview && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
           <span>
             <strong>Mode Pratinjau Admin:</strong> Konten berstatus <em>draft</em> ikut ditampilkan di halaman ini.
           </span>
@@ -99,7 +99,7 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
       )}
 
       {/* Bagian Hero / Profil Utama */}
-      <section className="flex flex-col items-center gap-6 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:flex-row sm:p-8 sm:text-left">
+      <section className="flex flex-col items-center gap-6 rounded-2xl border border-slate dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center shadow-sm sm:flex-row sm:p-8 sm:text-left">
         {profile.logo_url ? (
           <img
             src={getMediaUrl(profile.logo_url)}
@@ -107,18 +107,18 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
             className="h-28 w-28 rounded-full border-4 border-blue-100 object-cover"
           />
         ) : (
-          <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-blue-100 text-3xl font-bold text-blue-700">
+          <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-blue-100 text-3xl font-bold text-blue-700 dark:text-blue-400">
             {(profile.name || 'L').charAt(0).toUpperCase()}
           </div>
         )}
 
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
             {profile.name || 'Profil LamanKita'}
           </h1>
-          <p className="mt-2 max-w-2xl text-slate-600">{profile.moto || 'Belum ada moto.'}</p>
+          <p className="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">{profile.moto || 'Belum ada moto.'}</p>
           {profile.location && (
-            <p className="mt-2 text-sm font-medium text-blue-700">📍 {profile.location}</p>
+            <p className="mt-2 text-sm font-medium text-blue-700 dark:text-blue-400">📍 {profile.location}</p>
           )}
         </div>
       </section>
@@ -132,19 +132,19 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
             <article
               key={section.id}
               id={section.slug}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              className="rounded-2xl border border-slate dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm"
             >
               <div className="mb-3 flex items-center gap-2">
-                <h2 className="text-xl font-bold text-slate-900">{section.title}</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">{section.title}</h2>
                 {section.status === 'draft' && (
-                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900 dark:text-amber-200">
                     Draft
                   </span>
                 )}
               </div>
               {/* Membersihkan HTML dengan DOMPurify agar aman dari XSS */}
               <div
-                className="isi-editor text-sm leading-relaxed text-slate-700 sm:text-base"
+                className="isi-editor text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base"
                 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(section.content || '') }}
               />
             </article>
@@ -154,7 +154,7 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
 
       {/* Bagian Portofolio Proyek */}
       <section id="proyek" className="space-y-4">
-        <h2 className="text-2xl font-bold text-slate-900">Proyek Portofolio</h2>
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Proyek Portofolio</h2>
 
         {projects.length === 0 ? (
           <p className="text-sm text-slate-500">Belum ada proyek yang ditampilkan.</p>
@@ -163,7 +163,7 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
             {projects.map((project) => (
               <article
                 key={project.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                className="flex flex-col overflow-hidden rounded-2xl border border-slate dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm"
               >
                 {project.thumbnail_url ? (
                   <img
@@ -172,27 +172,27 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
                     className="h-44 w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-44 w-full items-center justify-center bg-slate-100 text-sm text-slate-500">
+                  <div className="flex h-44 w-full items-center justify-center bg-slate-100 text-sm text-slate-500 dark:bg-slate-700">
                     Tidak ada gambar
                   </div>
                 )}
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-lg font-bold text-slate-900">{project.title}</h3>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">{project.title}</h3>
                     {project.status === 'draft' && (
-                      <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                      <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900 dark:text-amber-200">
                         Draft
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 flex-1 text-sm text-slate-600">{project.description}</p>
+                  <p className="mt-2 flex-1 text-sm text-slate-600 dark:text-slate-300">{project.description}</p>
                   {project.project_url && (
                     <a
                       href={project.project_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-block text-sm font-semibold text-blue-600 hover:underline"
+                      className="mt-4 inline-block text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                     >
                       Lihat Proyek →
                     </a>
@@ -205,15 +205,15 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
       </section>
 
       {/* Bagian Form Kontak Pengunjung */}
-      <section id="kontak" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Hubungi Kami</h2>
-        <p className="mt-1 text-sm text-slate-600">
+      <section id="kontak" className="rounded-2xl border border-slate dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Hubungi Kami</h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
           Kirim pesan melalui form di bawah ini. Pesan akan masuk ke kotak masuk pemilik.
         </p>
 
         <form onSubmit={kirimPesan} className="mt-6 grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="sender_name" className="mb-1 block text-sm font-medium text-slate-700">
+            <label htmlFor="sender_name" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Nama Lengkap
             </label>
             <input
@@ -222,13 +222,13 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
               required
               value={contact.sender_name}
               onChange={(e) => setContact({ ...contact, sender_name: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:bg-slate-700 dark:border-slate-800"
               placeholder="Contoh: Budi Santoso"
             />
           </div>
 
           <div>
-            <label htmlFor="sender_email" className="mb-1 block text-sm font-medium text-slate-700">
+            <label htmlFor="sender_email" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Email
             </label>
             <input
@@ -237,13 +237,13 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
               required
               value={contact.sender_email}
               onChange={(e) => setContact({ ...contact, sender_email: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:bg-slate-700 dark:border-slate-800"
               placeholder="nama@email.com"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="subject" className="mb-1 block text-sm font-medium text-slate-700">
+            <label htmlFor="subject" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Subjek
             </label>
             <input
@@ -252,13 +252,13 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
               required
               value={contact.subject}
               onChange={(e) => setContact({ ...contact, subject: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:bg-slate-700 dark:border-slate-800"
               placeholder="Contoh: Diskusi Proyek"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="message_body" className="mb-1 block text-sm font-medium text-slate-700">
+            <label htmlFor="message_body" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Pesan
             </label>
             <textarea
@@ -267,7 +267,7 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
               required
               value={contact.message_body}
               onChange={(e) => setContact({ ...contact, message_body: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:bg-slate-700 dark:border-slate-800"
               placeholder="Tulis pesanmu di sini..."
             />
           </div>
