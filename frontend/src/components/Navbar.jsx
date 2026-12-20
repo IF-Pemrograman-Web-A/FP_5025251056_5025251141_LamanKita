@@ -6,6 +6,13 @@ export default function Navbar({ page, setPage, isLoggedIn, onLogout }) {
   const [isDark, setIsDark] = useState(() => {
     return localStorage.getItem('theme') === 'dark';
   });
+  const [installPrompt, setInstallPrompt] = useState(null);
+
+  useEffect(() => {
+    const onPrompt = (e) => { e.preventDefault(); setInstallPrompt(e); };
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', onPrompt);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -37,6 +44,16 @@ export default function Navbar({ page, setPage, isLoggedIn, onLogout }) {
 
         {/* Area kanan khusus layar HP: Toggle Dark Mode + Tombol Menu */}
         <div className="flex items-center gap-2 md:hidden">
+          {installPrompt && (
+            <button
+              type="button"
+              onClick={() => { installPrompt.prompt(); setInstallPrompt(null); }}
+              className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
+            Install
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setIsDark((prev) => !prev)}
@@ -58,6 +75,15 @@ export default function Navbar({ page, setPage, isLoggedIn, onLogout }) {
 
         {/* Navigasi desktop */}
         <nav className="hidden items-center gap-2 md:flex" aria-label="Navigasi utama">
+          {installPrompt && (
+            <button
+              type="button"
+              onClick={() => { installPrompt.prompt(); setInstallPrompt(null); }}
+              className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
+            Install
+            </button>
+          )}
           <button
             type="button"
             onClick={() => pindah('home')}
