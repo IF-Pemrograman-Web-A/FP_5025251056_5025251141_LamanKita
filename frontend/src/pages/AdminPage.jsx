@@ -13,6 +13,7 @@ import {
   toggleProjectStatus,
   toggleSectionStatus,
   uploadMedia,
+  changePassword,
 } from '../api/app';
 import SimpleEditor from '../components/SimpleEditor';
 import ModalKonfirmasi from '../components/ModalKonfirmasi';
