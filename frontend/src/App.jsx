@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { apiRequest } from './api/app';
+import { apiRequest, getMessages } from './api/app';
 import Navbar from './components/Navbar';
 import Toast from './components/Toast';
 import HomePage from './pages/HomePage';
@@ -37,6 +37,43 @@ export default function App() {
     cekLogin();
   }, []);
 
+  // Notifikasi pesan masuk lewat Service Worker (aktif saat admin login)
+  useEffect(() => {
+    if (!admin || !('Notification' in window) || !('serviceWorker' in navigator)) return;
+
+    if (Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+
+    let lastId = null;
+
+    const cekPesan = async () => {
+      try {
+        const res = await getMessages();
+        const list = Array.isArray(res?.data) ? res.data : [];
+        if (!list.length) return;
+
+        const maxId = Math.max(...list.map((m) => Number(m.id)));
+        if (lastId !== null && maxId > lastId && Notification.permission === 'granted') {
+          const msg = list.find((m) => Number(m.id) === maxId);
+          const reg = await navigator.serviceWorker.ready;
+          reg.showNotification('Pesan Baru - LamanKita', {
+            body: `${msg.sender_name || 'Pengunjung'}: ${msg.subject || 'Pesan baru'}`,
+            icon: '/icons/icon-192.png',
+            tag: 'lamankita-new-message',
+          });
+        }
+        lastId = maxId;
+      } catch {
+        // Abaikan jika request gagal sementara
+      }
+    };
+
+    cekPesan();
+    const intervalId = setInterval(cekPesan, 30000); // cek tiap 30 detik
+    return () => clearInterval(intervalId);
+  }, [admin]);
+
   const handleLogout = async () => {
     try {
       await apiRequest('/auth', 'DELETE');
@@ -50,7 +87,7 @@ export default function App() {
 
   if (checkingAuth) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-600">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-600 dark:bg-slate-950 dark:text-slate-300">
         Memuat aplikasi...
       </div>
     );

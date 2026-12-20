@@ -209,3 +209,11 @@ export function deleteByType(type, id) {
   if (type === 'message') return deleteMessage(id);
   throw new Error('Tipe data tidak dikenali.');
 }
+
+export function changePassword(form) {
+  const payload = {
+    current_password: form.current_password,
+    new_password: form.new_password,
+  };
+  return apiRequest('/auth', 'PUT', payload);
+}
