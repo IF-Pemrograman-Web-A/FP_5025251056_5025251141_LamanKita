@@ -217,8 +217,8 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Dashboard Pemilik</h1>
-          <p className="text-sm text-slate-600">Kelola profil, section, proyek, dan pesan masuk.</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Dashboard Pemilik</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">Kelola profil, section, proyek, dan pesan masuk.</p>
         </div>
         <button
           type="button"
@@ -230,7 +230,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
       </div>
 
       {/* Tab menu */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist">
+      <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-700 pb-3" role="tablist">
         {[
           { id: 'profil', label: 'Profil Utama' },
           { id: 'sections', label: `Sections (${sections.length})` },
@@ -245,8 +245,8 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
             onClick={() => setTab(item.id)}
             className={`rounded-lg px-4 py-2 text-sm font-medium ${
               tab === item.id
-                ? 'bg-blue-600 text-white'
-                : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                ? 'bg-blue-600 text-white dark:bg-blue-800'
+                : 'border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100'
             }`}
           >
             {item.label}
@@ -256,7 +256,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
 
       {/* TAB 1: PROFIL */}
       {tab === 'profil' && (
-        <form onSubmit={handleSimpanProfil} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <form onSubmit={handleSimpanProfil} className="space-y-4 rounded-2xl border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 p-6 shadow-sm">
           <div className="flex flex-wrap items-center gap-4">
             {profileForm.logo_url ? (
               <img
@@ -265,12 +265,12 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                 className="h-20 w-20 rounded-full object-cover"
               />
             ) : (
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-200 text-sm text-slate-600">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-600 dark:border-slate-300 text-sm text-slate-600 dark:text-slate-400">
                 Foto
               </div>
             )}
             <div>
-              <label htmlFor="foto_profil" className="mb-1 block text-sm font-medium text-slate-700">
+              <label htmlFor="foto_profil" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                 Unggah Foto Profil (JPG/PNG/WEBP/GIF, maks 5 MB)
               </label>
               <input
@@ -278,13 +278,13 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                 type="file"
                 accept="image/png,image/jpeg,image/webp,image/gif"
                 onChange={handleUploadFotoProfil}
-                className="text-sm text-slate-600"
+                className="text-sm rounded-xl text-slate-600 dark:text-slate-400"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="prof_name" className="mb-1 block text-sm font-medium text-slate-700">
+            <label htmlFor="prof_name" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Nama Profil
             </label>
             <input
@@ -293,12 +293,12 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
               required
               value={profileForm.name}
               onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
             />
           </div>
 
           <div>
-            <label htmlFor="prof_moto" className="mb-1 block text-sm font-medium text-slate-700">
+            <label htmlFor="prof_moto" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Moto / Bio Singkat
             </label>
             <textarea
@@ -306,12 +306,12 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
               rows={2}
               value={profileForm.moto}
               onChange={(e) => setProfileForm({ ...profileForm, moto: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
             />
           </div>
 
           <div>
-            <label htmlFor="prof_location" className="mb-1 block text-sm font-medium text-slate-700">
+            <label htmlFor="prof_location" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Lokasi
             </label>
             <input
@@ -319,14 +319,14 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
               type="text"
               value={profileForm.location}
               onChange={(e) => setProfileForm({ ...profileForm, location: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="rounded-lg bg-blue-600 dark:bg-blue-900 dark:hover:bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
           >
             {saving ? 'Menyimpan...' : 'Simpan Profil'}
           </button>
@@ -336,14 +336,14 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
       {/* TAB 2: SECTIONS */}
       {tab === 'sections' && (
         <div className="space-y-6">
-          <form onSubmit={handleSimpanSection} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900">
+          <form onSubmit={handleSimpanSection} className="space-y-4 rounded-2xl border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 p-6 shadow-sm">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               {sectionForm.id ? 'Edit Section' : 'Tambah Section Baru'}
             </h2>
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label htmlFor="sec_title" className="mb-1 block text-sm font-medium text-slate-700">
+                <label htmlFor="sec_title" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Judul Section
                 </label>
                 <input
@@ -353,11 +353,11 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                   value={sectionForm.title}
                   onChange={(e) => setSectionForm({ ...sectionForm, title: e.target.value })}
                   placeholder="Contoh: Tentang Kami"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
                 />
               </div>
               <div>
-                <label htmlFor="sec_slug" className="mb-1 block text-sm font-medium text-slate-700">
+                <label htmlFor="sec_slug" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Slug (URL unik)
                 </label>
                 <input
@@ -367,12 +367,12 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                   value={sectionForm.slug}
                   onChange={(e) => setSectionForm({ ...sectionForm, slug: e.target.value })}
                   placeholder="contoh: tentang-kami"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label htmlFor="sec_order" className="mb-1 block text-sm font-medium text-slate-700">
+                  <label htmlFor="sec_order" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                     Urutan
                   </label>
                   <input
@@ -380,18 +380,18 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                     type="number"
                     value={sectionForm.sort_order}
                     onChange={(e) => setSectionForm({ ...sectionForm, sort_order: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
                   />
                 </div>
                 <div>
-                  <label htmlFor="sec_status" className="mb-1 block text-sm font-medium text-slate-700">
+                  <label htmlFor="sec_status" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                     Status
                   </label>
                   <select
                     id="sec_status"
                     value={sectionForm.status}
                     onChange={(e) => setSectionForm({ ...sectionForm, status: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-2 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-2 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
                   >
                     <option value="draft">Draft</option>
                     <option value="published">Published</option>
@@ -401,7 +401,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
             </div>
 
             <div>
-              <span className="mb-1 block text-sm font-medium text-slate-700">Isi Konten</span>
+              <span className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">Isi Konten</span>
               <SimpleEditor
                 value={sectionForm.content}
                 onChange={(html) => setSectionForm((prev) => ({ ...prev, content: html }))}
@@ -413,7 +413,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                className="rounded-lg bg-blue-600 dark:bg-blue-700 dark:hover:bg-blue-600 dark:text-slate-50 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
               >
                 {saving ? 'Menyimpan...' : sectionForm.id ? 'Update Section' : 'Tambah Section'}
               </button>
@@ -421,7 +421,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                 <button
                   type="button"
                   onClick={() => setSectionForm(emptySection)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                  className="rounded-lg border border-slate-300 dark:border-slate-700 dark:bg-slate-500 dark:text-slate-900 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
                 >
                   Batal Edit
                 </button>
@@ -433,22 +433,22 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
             {sections.map((section) => (
               <div
                 key={section.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 p-4 shadow-sm"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-semibold text-slate-900">{section.title}</h3>
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">{section.title}</h3>
                     <span
                       className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                         section.status === 'published'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-amber-100 text-amber-800'
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
+                          : 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
                       }`}
                     >
                       {section.status}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     slug: {section.slug} · urutan: {section.sort_order}
                   </p>
                 </div>
@@ -457,7 +457,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                   <button
                     type="button"
                     onClick={() => handleToggleSection(section)}
-                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"
                   >
                     {section.status === 'published' ? 'Jadikan Draft' : 'Publish'}
                   </button>
@@ -467,14 +467,14 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                       setSectionForm(section);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="rounded-lg border border-blue-200 px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-50"
+                    className="rounded-lg border border-blue-200 px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300 dark:hover:bg-blue-950"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmDelete({ type: 'section', id: section.id, label: section.title })}
-                    className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                    className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
                   >
                     Hapus
                   </button>
@@ -488,14 +488,14 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
       {/* TAB 3: PROJECTS */}
       {tab === 'projects' && (
         <div className="space-y-6">
-          <form onSubmit={handleSimpanProject} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900">
+          <form onSubmit={handleSimpanProject} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:bg-slate-800 dark:border-slate-700">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               {projectForm.id ? 'Edit Proyek' : 'Tambah Proyek Baru'}
             </h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="proj_title" className="mb-1 block text-sm font-medium text-slate-700">
+                <label htmlFor="proj_title" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Judul Proyek
                 </label>
                 <input
@@ -504,12 +504,12 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                   required
                   value={projectForm.title}
                   onChange={(e) => setProjectForm({ ...projectForm, title: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
                 />
               </div>
 
               <div>
-                <label htmlFor="proj_url" className="mb-1 block text-sm font-medium text-slate-700">
+                <label htmlFor="proj_url" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Tautan Proyek (opsional)
                 </label>
                 <input
@@ -518,13 +518,13 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                   value={projectForm.project_url || ''}
                   onChange={(e) => setProjectForm({ ...projectForm, project_url: e.target.value })}
                   placeholder="https://github.com/..."
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="proj_desc" className="mb-1 block text-sm font-medium text-slate-700">
+              <label htmlFor="proj_desc" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                 Deskripsi Proyek
               </label>
               <textarea
@@ -533,13 +533,13 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                 required
                 value={projectForm.description}
                 onChange={(e) => setProjectForm({ ...projectForm, description: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="proj_thumb" className="mb-1 block text-sm font-medium text-slate-700">
+                <label htmlFor="proj_thumb" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Upload Gambar Proyek (maks 5 MB)
                 </label>
                 <input
@@ -547,7 +547,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                   type="file"
                   accept="image/png,image/jpeg,image/webp,image/gif"
                   onChange={handleUploadThumbnail}
-                  className="text-sm text-slate-600"
+                  className="text-sm text-slate-600 dark:text-slate-400 rounded-xl"
                 />
                 {projectForm.thumbnail_url && (
                   <img
@@ -559,14 +559,14 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
               </div>
 
               <div>
-                <label htmlFor="proj_status" className="mb-1 block text-sm font-medium text-slate-700">
+                <label htmlFor="proj_status" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Status
                 </label>
                 <select
                   id="proj_status"
                   value={projectForm.status}
                   onChange={(e) => setProjectForm({ ...projectForm, status: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
                 >
                   <option value="draft">Draft</option>
                   <option value="published">Published</option>
@@ -578,7 +578,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 dark:bg-blue-900 dark:hover:bg-blue-600"
               >
                 {saving ? 'Menyimpan...' : projectForm.id ? 'Update Proyek' : 'Tambah Proyek'}
               </button>
@@ -586,7 +586,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                 <button
                   type="button"
                   onClick={() => setProjectForm(emptyProject)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-500 dark:text-slate-900"
                 >
                   Batal Edit
                 </button>
@@ -598,7 +598,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
             {projects.map((project) => (
               <div
                 key={project.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:bg-slate-800 dark:border-slate-700"
               >
                 <div className="flex items-center gap-3">
                   {project.thumbnail_url ? (
@@ -608,24 +608,24 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                       className="h-14 w-20 rounded-lg object-cover"
                     />
                   ) : (
-                    <div className="flex h-14 w-20 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-500">
+                    <div className="flex h-14 w-20 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-500 dark:bg-slate-600 dark:text-slate-400">
                       No Img
                     </div>
                   )}
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-semibold text-slate-900">{project.title}</h3>
+                      <h3 className="font-semibold text-slate-900 dark:text-slate-100">{project.title}</h3>
                       <span
                         className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                           project.status === 'published'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-amber-100 text-amber-800'
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
+                            : 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
                         }`}
                       >
                         {project.status}
                       </span>
                     </div>
-                    <p className="line-clamp-1 max-w-md text-xs text-slate-500">{project.description}</p>
+                    <p className="line-clamp-1 max-w-md text-xs text-slate-500 dark:text-slate-400">{project.description}</p>
                   </div>
                 </div>
 
@@ -633,7 +633,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                   <button
                     type="button"
                     onClick={() => handleToggleProject(project)}
-                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"
                   >
                     {project.status === 'published' ? 'Jadikan Draft' : 'Publish'}
                   </button>
@@ -643,14 +643,14 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                       setProjectForm(project);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="rounded-lg border border-blue-200 px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-50"
+                    className="rounded-lg border border-blue-200 px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-300 dark:hover:bg-blue-950"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmDelete({ type: 'project', id: project.id, label: project.title })}
-                    className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                    className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
                   >
                     Hapus
                   </button>
@@ -665,7 +665,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
       {tab === 'messages' && (
         <div className="space-y-3">
           {messages.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500 dark:bg-slate-800 dark:border-slate-700">
               Belum ada pesan masuk.
             </div>
           ) : (
@@ -675,20 +675,20 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                 <article
                   key={msg.id}
                   className={`rounded-xl border p-5 shadow-sm ${
-                    sudahDibaca ? 'border-slate-200 bg-white' : 'border-blue-300 bg-blue-50/50'
+                    sudahDibaca ? 'border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700' : 'border-blue-300 bg-blue-50/50 dark:border-blue-700 dark:bg-blue-950/50'
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="font-bold text-slate-900">{msg.subject}</h3>
+                        <h3 className="font-bold text-slate-900 dark:text-slate-100">{msg.subject}</h3>
                         {!sudahDibaca && (
                           <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">
                             Baru
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs text-slate-600">
+                      <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                         Dari: {msg.sender_name} ({msg.sender_email}) · {msg.created_at}
                       </p>
                     </div>
@@ -697,20 +697,20 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
                       <button
                         type="button"
                         onClick={() => handleToggleBaca(msg)}
-                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                        className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"
                       >
                         {sudahDibaca ? 'Tandai Belum Dibaca' : 'Tandai Dibaca'}
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDelete({ type: 'message', id: msg.id, label: msg.subject })}
-                        className="rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                        className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
                       >
                         Hapus
                       </button>
                     </div>
                   </div>
-                  <p className="mt-3 whitespace-pre-line text-sm text-slate-700">{msg.message_body}</p>
+                  <p className="mt-3 whitespace-pre-line text-sm text-slate-700 dark:text-slate-300">{msg.message_body}</p>
                 </article>
               );
             })

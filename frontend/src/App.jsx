@@ -57,7 +57,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-800">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
       <Navbar
         page={page}
         setPage={setPage}
@@ -94,7 +94,7 @@ export default function App() {
         )}
       </div>
 
-      <footer className="mt-12 border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+      <footer className="mt-12 border-t border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
         LamanKita — Proyek Akhir Pemrograman Web ITS
       </footer>
 
