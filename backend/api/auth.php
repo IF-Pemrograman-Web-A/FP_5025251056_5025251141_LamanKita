@@ -75,6 +75,57 @@ switch ($method) {
         echo json_encode(["status" => "success", "code" => 200, "message" => "Logout berhasil"]);
         break;
 
+    case 'PUT':
+        $admin = getAdminPayload();
+        if(!$admin){
+            http_response_code(401);
+            echo json_encode(["status" => "error", "code" => 401, "message" => "Access Unauthorized: Login terlebih Dahulu"]);
+            exit();
+        }
+
+        $currentPassword = $input['current_password'] ?? '';
+        $newPassword = $input['new_password'] ?? '';
+
+        if(empty($currentPassword) || empty($newPassword)){
+            http_response_code(400);
+            echo_json_encode(["status" => "error", "code" => 400, "message" => "Password Lama Dan Baru Wajib Diisi"]);
+            exit();
+        }
+
+        if(strlen($newPassword) < 6){
+            http_response_code(400);
+            echo_json_encode(["status" => "error", "code" => 400, "message" => "Password Baru Harus Lebih Dari 6 Karakter"]);
+            exit();
+        }
+
+        try{
+            $adminId = $admin['id'] ?? $admin['data']['id'] ?? '';
+            $stmt = $pdo->prepare("SELECT id, password_hash FROM users WHERE id= ? LIMIT 1");
+            $stmt->execute([$adminId]);
+            $user = $stmt->fetch();
+
+            if (!$user || !password_verify($currentPassword, $user['password_hash'])) {
+                http_response_code(401);
+                echo json_encode(["status" => "error", "code" => 401, "message" => "Password lama salah"]);
+                exit();
+            }
+
+            $hashPassword = password_hash($newPassword, PASSWORD_DEFAULT);
+            $update = $pdo->prepare("UPDATE users SET password_hash = ? WHERE id=?");
+            $update->exec([$hashPassword, $user['id']]);
+
+            http_response_code(200);
+            echo_json_encode([
+                "status" => "success",
+                "code" => 200,
+                "message" => "Berhasil Merubah Password"
+            ]);
+        } catch(Exception $e){
+            http_response_code(500);
+            echo json_encode(["status" => "error", "code" => 500, "message" => $e->getMessage()]);
+        }
+        break;
+
     default:
         http_response_code(405);
         echo json_encode(["status" => "error", "code" => 405, "message" => "HTTP METHOD tidak diizinkan"]);
