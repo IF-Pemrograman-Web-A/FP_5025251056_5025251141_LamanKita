@@ -39,6 +39,14 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
   const [confirmDelete, setConfirmDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
+  const [showPasswordForm, setShowPasswordForm] = useState(false);
+  const [pwForm, setPwForm] = useState({
+    current_password: '',
+    new_password: '',
+    confirm_password: '',
+  });
+  const [savingPw, setSavingPw] = useState(false);
+
   const muatSemuaData = async () => {
     try {
       setLoading(true);
@@ -204,6 +212,30 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
     }
   };
 
+  const handleUbahPassword = async (e) => {
+    e.preventDefault();
+    if (pwForm.new_password !== pwForm.confirm_password) {
+      alert('Konfirmasi password baru tidak cocok.');
+      return;
+    }
+    if (pwForm.new_password.length < 6) {
+      alert('Password baru minimal 6 karakter.');
+      return;
+    }
+
+    setSavingPw(true);
+    try {
+      await changePassword(pwForm);
+      alert('Password berhasil diubah!');
+      setPwForm({ current_password: '', new_password: '', confirm_password: '' });
+      setShowPasswordForm(false);
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setSavingPw(false);
+    }
+  };
+
   if (loading) {
     return (
       <main className="mx-auto max-w-5xl px-4 py-12 text-center text-slate-600">
@@ -257,6 +289,7 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
 
       {/* TAB 1: PROFIL */}
       {tab === 'profil' && (
+        <>
         <form onSubmit={handleSimpanProfil} className="space-y-4 rounded-2xl border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 p-6 shadow-sm">
           <div className="flex flex-wrap items-center gap-4">
             {profileForm.logo_url ? (
@@ -332,6 +365,83 @@ export default function AdminPage({ onNotify, onOpenPreview }) {
             {saving ? 'Menyimpan...' : 'Simpan Profil'}
           </button>
         </form>
+
+        <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100">
+                Keamanan Akun
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Ubah password login pemilik dashboard.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowPasswordForm(!showPasswordForm)}
+              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"
+            >
+              {showPasswordForm ? 'Tutup' : 'Ubah Password'}
+            </button>
+          </div>
+
+  {showPasswordForm && (
+    <form onSubmit={handleUbahPassword} className="mt-4 space-y-3 border-t border-slate-200 pt-4 dark:border-slate-700">
+      <div>
+        <label htmlFor="pw_old" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+          Password Lama
+        </label>
+        <input
+          id="pw_old"
+          type="password"
+          required
+          value={pwForm.current_password}
+          onChange={(e) => setPwForm({ ...pwForm, current_password: e.target.value })}
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
+        />
+      </div>
+
+      <div>
+        <label htmlFor="pw_new" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+          Password Baru
+        </label>
+        <input
+          id="pw_new"
+          type="password"
+          required
+          minLength={6}
+          value={pwForm.new_password}
+          onChange={(e) => setPwForm({ ...pwForm, new_password: e.target.value })}
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
+        />
+      </div>
+
+      <div>
+        <label htmlFor="pw_confirm" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+          Konfirmasi Password Baru
+        </label>
+        <input
+          id="pw_confirm"
+          type="password"
+          required
+          minLength={6}
+          value={pwForm.confirm_password}
+          onChange={(e) => setPwForm({ ...pwForm, confirm_password: e.target.value })}
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-600"
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={savingPw}
+        className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50 dark:bg-blue-900 dark:hover:bg-blue-600"
+      >
+        {savingPw ? 'Menyimpan...' : 'Simpan Password Baru'}
+      </button>
+    </form>
+  )}
+</div>
+</>
       )}
 
       {/* TAB 2: SECTIONS */}
