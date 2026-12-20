@@ -6,7 +6,7 @@ $method = $_SERVER['REQUEST_METHOD'];
 $input  = json_decode(file_get_contents("php://input"), true);
 $id     = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
-requireAdmin();
+$admin = requireAdmin();
 
 switch ($method) {
     case 'GET':
@@ -56,8 +56,8 @@ switch ($method) {
         }
 
         try {
-            $stmt = $pdo->prepare("INSERT INTO sections (slug, title, content, sort_order, status) VALUES (?, ?, ?, ?, ?)");
-            $stmt->execute([$slug, $title, $content, $sort_order, $status]);
+            $stmt = $pdo->prepare("INSERT INTO sections (user_id, slug, title, content, sort_order, status) VALUES (?, ?, ?, ?, ?, ?)");
+            $stmt->execute([$admin->id, $slug, $title, $content, $sort_order, $status]);
 
             http_response_code(201);
             echo json_encode([
