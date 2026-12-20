@@ -27,10 +27,10 @@ switch ($method) {
 
         try {
             $stmt = $pdo->prepare("
-                INSERT INTO messages (sender_name, sender_email, subject, message_body)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO messages (user_id, sender_name, sender_email, subject, message_body)
+                VALUES (?, ?, ?, ?, ?)
             ");
-            $stmt->execute([$sender_name, $sender_email, $subject, $message_body]);
+            $stmt->execute([1, $sender_name, $sender_email, $subject, $message_body]);
 
             http_response_code(201);
             echo json_encode(["status" => "success", "code" => 201, "message" => "Pesan berhasil dikirim"]);
