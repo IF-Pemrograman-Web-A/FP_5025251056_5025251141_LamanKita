@@ -99,7 +99,7 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
       )}
 
       {/* Bagian Hero / Profil Utama */}
-      <section className="flex flex-col items-center gap-6 rounded-2xl border border-slate dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center shadow-sm sm:flex-row sm:p-8 sm:text-left">
+      <section id="Profil" className="flex flex-col items-center gap-6 rounded-2xl border border-slate dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center shadow-sm sm:flex-row sm:p-8 sm:text-left">
         {profile.logo_url ? (
           <img
             src={getMediaUrl(profile.logo_url)}
