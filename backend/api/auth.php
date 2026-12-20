@@ -69,13 +69,7 @@ switch ($method) {
         }
         break;
 
-    case 'DELETE':
-        setcookie($cfg['cookie'], "", time() - 3600, "/", "", false, true);
-        http_response_code(200);
-        echo json_encode(["status" => "success", "code" => 200, "message" => "Logout berhasil"]);
-        break;
-
-    case 'PUT':
+	case 'PUT':
         $admin = getAdminPayload();
         if(!$admin){
             http_response_code(401);
@@ -88,18 +82,18 @@ switch ($method) {
 
         if(empty($currentPassword) || empty($newPassword)){
             http_response_code(400);
-            echo_json_encode(["status" => "error", "code" => 400, "message" => "Password Lama Dan Baru Wajib Diisi"]);
+            echo json_encode(["status" => "error", "code" => 400, "message" => "Password Lama Dan Baru Wajib Diisi"]);
             exit();
         }
 
         if(strlen($newPassword) < 6){
             http_response_code(400);
-            echo_json_encode(["status" => "error", "code" => 400, "message" => "Password Baru Harus Lebih Dari 6 Karakter"]);
+            echo json_encode(["status" => "error", "code" => 400, "message" => "Password Baru Harus Lebih Dari 6 Karakter"]);
             exit();
         }
 
         try{
-            $adminId = $admin['id'] ?? $admin['data']['id'] ?? '';
+            $adminId = $admin->id;
             $stmt = $pdo->prepare("SELECT id, password_hash FROM users WHERE id= ? LIMIT 1");
             $stmt->execute([$adminId]);
             $user = $stmt->fetch();
@@ -112,10 +106,10 @@ switch ($method) {
 
             $hashPassword = password_hash($newPassword, PASSWORD_DEFAULT);
             $update = $pdo->prepare("UPDATE users SET password_hash = ? WHERE id=?");
-            $update->exec([$hashPassword, $user['id']]);
+            $update->execute([$hashPassword, $user['id']]);
 
             http_response_code(200);
-            echo_json_encode([
+            echo json_encode([
                 "status" => "success",
                 "code" => 200,
                 "message" => "Berhasil Merubah Password"
@@ -124,6 +118,12 @@ switch ($method) {
             http_response_code(500);
             echo json_encode(["status" => "error", "code" => 500, "message" => $e->getMessage()]);
         }
+        break;
+
+    case 'DELETE':
+        setcookie($cfg['cookie'], "", time() - 3600, "/", "", false, true);
+        http_response_code(200);
+        echo json_encode(["status" => "success", "code" => 200, "message" => "Logout berhasil"]);
         break;
 
     default:
