@@ -6,6 +6,8 @@ export default function ModalKonfirmasi({
   title = 'Konfirmasi Hapus',
   message = 'Apakah kamu yakin ingin menghapus data ini?',
   loading = false,
+  confirmText='Ya,Hapus',
+  loadingText='Mengapus...',
   onCancel,
   onConfirm,
 }) {
@@ -39,7 +41,7 @@ export default function ModalKonfirmasi({
             onClick={onConfirm}
             className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
           >
-            {loading ? 'Menghapus...' : 'Ya, Hapus'}
+            {loading ? loadingText : confirmText }
           </button>
         </div>
       </div>
