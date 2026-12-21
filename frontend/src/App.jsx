@@ -88,6 +88,8 @@ export default function App() {
       setShowLogoutModal(false);
     } catch (err) {
       showToast(err.message, 'error');
+    } finally {
+      setLogouting(false);
     }
   };
 
