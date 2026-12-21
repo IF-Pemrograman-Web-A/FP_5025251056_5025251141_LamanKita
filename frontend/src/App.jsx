@@ -5,6 +5,7 @@ import Toast from './components/Toast';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import AdminPage from './pages/AdminPage';
+import ModalKonfirmasi from './components/ModalKonfirmasi';
 
 export default function App() {
   // Pilihan halaman sederhana: 'home' | 'login' | 'admin' | 'preview'
@@ -12,6 +13,9 @@ export default function App() {
   const [admin, setAdmin] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [toast, setToast] = useState(null);
+
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [logouting, setLogouting] = useState(false);
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type });
@@ -76,10 +80,12 @@ export default function App() {
 
   const handleLogout = async () => {
     try {
+      setLogouting(true);
       await apiRequest('/auth', 'DELETE');
       setAdmin(null);
       setPage('home');
       showToast('Berhasil logout.', 'success');
+      setShowLogoutModal(false);
     } catch (err) {
       showToast(err.message, 'error');
     }
@@ -94,12 +100,13 @@ export default function App() {
   }
 
   return (
+    <>
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
       <Navbar
         page={page}
         setPage={setPage}
         isLoggedIn={Boolean(admin)}
-        onLogout={handleLogout}
+        onLogout={() => setShowLogoutModal(true)}
       />
 
       <div className="flex-1">
@@ -137,5 +144,17 @@ export default function App() {
 
       <Toast toast={toast} onClose={() => setToast(null)} />
     </div>
+
+    <ModalKonfirmasi
+      open={Boolean(showLogoutModal)}
+      title="Konfirmasi Logout"
+      message={`Yakin ingin Logout Tindakan ini tidak bisa dibatalkan.`}
+      confirmText='Ya, Logout'
+      loadingText='Dadah...'
+      loading={logouting}
+      onCancel={() => setShowLogoutModal(false)}
+      onConfirm={handleLogout}
+    />
+    </>
   );
 }
