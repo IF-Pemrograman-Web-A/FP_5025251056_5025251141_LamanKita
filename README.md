@@ -8,6 +8,7 @@
 | **Aplikasi (produksi)** | https://lamankita.ikiaku.my.id |
 | **Anggota** | Muhammad Fahmi Ilmi (5025251141) · Sulthaan Daffaa' Hadiansyach (5025251056) |
 | **Pemakaian AI** | [pemakaianAI.md](pemakaianAI.md) |
+| **Demo** | https://drive.google.com/file/d/1qd_crl1M2jZevbyj3rnYiAF1Hx6faxIB/view?usp=sharing |
 
 ---
 
