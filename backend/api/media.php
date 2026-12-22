@@ -28,6 +28,7 @@ switch ($method) {
         $allowed_mimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
         $usage_type    = $_POST['usage_type'] ?? 'editor';
         $alt_text      = trim($_POST['alt_text'] ?? '');
+        $max_size = 5 * 1024 * 1024;
 
         if (!in_array($usage_type, ['logo', 'thumbnail', 'editor'])) {
             $usage_type = 'editor';
@@ -43,6 +44,12 @@ switch ($method) {
             if (!in_array($mime_type, $allowed_mimes)) {
                 http_response_code(422);
                 echo json_encode(["status" => "error", "code" => 422, "message" => "Format gambar harus JPG, PNG, WEBP, atau GIF"]);
+                exit();
+            }
+
+            if($file_size > $max_size){
+                http_response_code(400);
+                echo json_encode(["status" => "error", "code" => 400, "message" => "Ukuran File Melebihi 5MB"]);
                 exit();
             }
 
