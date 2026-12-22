@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import DOMPurify from 'dompurify';
-import { apiRequest, getMediaUrl } from '../api/app';
+import { getMediaUrl, getProfile, sendMessage } from '../api/app';
 
 // Halaman ini dipakai untuk tampilan Publik (/api/profile)
 // sekaligus mode Pratinjau Admin (/api/profile/preview)
@@ -22,8 +22,8 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
     try {
       setLoading(true);
       setError('');
-      const endpoint = preview ? '/profile/preview' : '/profile';
-      const result = await apiRequest(endpoint, 'GET');
+      //const endpoint = preview ? '/profile/preview' : '/profile';
+      const result = await getProfile(preview);
       setData(result.data);
     } catch (err) {
       setError(err.message);
@@ -40,7 +40,8 @@ export default function HomePage({ preview = false, onNotify, onBackToAdmin }) {
     e.preventDefault();
     try {
       setSending(true);
-      await apiRequest('/messages', 'POST', contact);
+      //await apiRequest('/messages', 'POST', contact);
+      await sendMessage(contact);
       onNotify?.('Pesan berhasil dikirim. Terima kasih!', 'success');
       setContact({ sender_name: '', sender_email: '', subject: '', message_body: '' });
     } catch (err) {

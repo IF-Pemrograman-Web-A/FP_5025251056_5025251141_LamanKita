@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { apiRequest, getMessages } from './api/app';
+import { checkAuth, getMessages, logoutAdmin } from './api/app';
 import Navbar from './components/Navbar';
 import Toast from './components/Toast';
 import HomePage from './pages/HomePage';
@@ -25,7 +25,8 @@ export default function App() {
   useEffect(() => {
     const cekLogin = async () => {
       try {
-        const res = await apiRequest('/auth', 'GET');
+        //const res = await apiRequest('/auth', 'GET');
+        const res = await checkAuth();
         if (res.data?.logged_in) {
           setAdmin(res.data.admin);
         } else {
@@ -81,7 +82,8 @@ export default function App() {
   const handleLogout = async () => {
     try {
       setLogouting(true);
-      await apiRequest('/auth', 'DELETE');
+      //await apiRequest('/auth', 'DELETE');
+      await logoutAdmin();
       setAdmin(null);
       setPage('home');
       showToast('Berhasil logout.', 'success');

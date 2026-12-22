@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { apiRequest } from '../api/app';
+import { loginAdmin } from '../api/app';
 
 // Hanya ada Login Pemilik (tidak ada halaman register karena website milik berdua)
 export default function LoginPage({ onLoginSuccess, onNotify }) {
@@ -11,7 +11,7 @@ export default function LoginPage({ onLoginSuccess, onNotify }) {
     e.preventDefault();
     try {
       setLoading(true);
-      const result = await apiRequest('/auth', 'POST', { username, password });
+      const result = await loginAdmin({ username, password });
       onNotify?.('Login berhasil!', 'success');
       onLoginSuccess(result.data);
     } catch (err) {
